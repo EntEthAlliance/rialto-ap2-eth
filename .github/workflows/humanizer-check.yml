@@ -8,6 +8,12 @@ on:
       - "**/*.md"
       - "**/*.mdx"
 
+# Least privilege: the jobs below only check out the repository and run
+# local checks, so the workflow token is read-only. Grant extra scopes
+# per job, only where a job needs them.
+permissions:
+  contents: read
+
 jobs:
   humanizer-check:
     runs-on: ubuntu-latest
